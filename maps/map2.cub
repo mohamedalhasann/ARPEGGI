@@ -1,10 +1,10 @@
-NO          textures/wall_north.xpm42
-SO textures/wall_3.xpm42
-WE textures/wall_west.xpm42
-EA textures/wall_east.xpm42
+NO textures/texture3.xpm42
+SO textures/texture3.xpm42
+WE textures/texture2.xpm42
+EA textures/texture2.xpm42
+F 0,0,0
+C 0,0,0
 
-F 220,100,0
-C 225,30,0
 
 1111111
 1000001
