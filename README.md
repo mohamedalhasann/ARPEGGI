@@ -1,3 +1,40 @@
+# ARPEGGI
+
+A short first-person exploration game inspired by the atmosphere and progression of Radiohead’s *Weird Fishes/Arpeggi*. Follow the amber fish from a submerged observation gallery through the Depths and a chromatic reef. The full route takes about six minutes at walking speed, with side rooms to explore.
+
+## Play
+
+Build from the repository root. The Linux build uses a C compiler, Make, CMake, GLFW and OpenGL development libraries. MLX42 is already included. Install the SDL2 runtime if you want sound.
+
+```sh
+make
+./cub3D
+```
+
+- **WASD** moves. Hold **Shift** to sprint. **Mouse** or the **arrow keys** look around, including up and down.
+- **E** interacts with doors and the sunken instrument.
+- **Esc** pauses. **F11** toggles fullscreen.
+- Use **Up/Down** and **Enter** or the mouse in menus. Use **Left/Right** to change settings.
+
+The game defaults to 384×216 and uses nearest-neighbor scaling. To choose a different internal resolution, pass `--resolution 320x180`. The Settings menu includes volume, mouse sensitivity, fullscreen and camera motion.
+
+The local WAV you added starts when you open the first passage door and the shoal beyond it comes into view. **Esc** pauses the track during exploration. To use a different PCM WAV, add `--music /path/to/file.wav`. The game uses synthesized underwater ambience until the cue.
+
+The ARPEGGI level uses the existing `cub3D` executable, parser, player movement, ray traversal, and MLX42 loop. It adds animated materials, creatures, and interactions using an optional `AR` section in a `.cub` map.
+
+[Asset manifest and credits](assets/MANIFEST.md) · [World format](maps/ARPEGGI.md)
+
+### Gallery and frame capture
+
+```sh
+./cub3D maps/arpeggi-gallery.cub
+./cub3D maps/arpeggi-gallery.cub --frame /tmp/gallery.ppm
+```
+
+The gallery is a small visual test room. Frame capture uses the game renderer and works without a display. Add `--title` to include the title menu, or `--view X Y DEGREES` to position the camera. Use `--pitch DEGREES` to look up or down in the capture.
+
+---
+
 *This project has been created as part of the 42 curriculum by malhassa and yabuawad.*
 
 # cub3D

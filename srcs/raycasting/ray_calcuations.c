@@ -97,7 +97,7 @@ void	shoot_rays(t_game *game)
 	width_x = 0;
 	while (width_x < SCREEN_WIDTH)
 	{
-		init_ray_direction(&game->player, &ray, width_x);
+		init_ray_direction(&game->player, &ray, width_x, SCREEN_WIDTH);
 		calculate_distance(&game->player, &ray);
 		dda_algorithm(&ray, &game->map);
 		if (ray.perp_wall_dist <= 0.0001)

@@ -1,0 +1,40 @@
+NO textures/wall_north.xpm42
+SO textures/wall_west.xpm42
+WE textures/wall_west.xpm42
+EA textures/wall_east.xpm42
+F 22,43,58
+C 14,24,39
+
+AR
+ABABABOABABABAB
+A0000000000000B
+B0H00000000000A
+A0000000000000B
+B0000000000000A
+PPLLPLLLPLLPLLP
+B0000000000000B
+A0000000000000A
+B0000000000000B
+A0000000000000A
+B000000@000000B
+A0000000000000A
+ABABABABABABABA
+--
+fixture
+angle -1.57079632679
+guidepoint 7.5 7.4
+guidepoint 3.5 7.4
+guidepoint 4.5 9.5
+guidepoint 10.5 9.5
+guidepoint 10.5 7.4
+guidepoint 7.5 7.4
+school 5.6 3.6 .54 .65 .7
+school 7.5 2.7 .51 .49 .5
+siphon 11.5 3.2 .64 .75 .5
+jelly 8.5 3.6 .64 1.16 .3
+coral 4.1 4.3 .48 .96 0
+kelp 10.5 4.3 .64 1.28 0
+kelp 2.6 7.8 .60 1.20 0
+coral 11.9 8.4 .48 .96 0
+bubble 11.5 8.0 .4 .16 .12
+bubble 3.4 7.4 .4 .18 .14

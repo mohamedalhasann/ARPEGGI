@@ -58,42 +58,18 @@ static int	count_lines(char *filename)
 	return (count);
 }
 
-static void	free_double_ptr(char **ptr)
-{
-	int	i;
-
-	if (!ptr)
-		return ;
-	i = 0;
-	while (ptr[i])
-	{
-		free(ptr[i]);
-		i++;
-	}
-	free(ptr);
-}
-
-static void	cleanup(t_game *game)
-{
-	free_double_ptr(game->map.file_content);
-	free_double_ptr(game->map.grid);
-	free_double_ptr(game->map.tmp_map);
-	free_double_ptr(game->map.padded);
-	free_texture_paths(game);
-}
-
 int	parse_map_file(t_game *game, const char *path)
 {
 	game->map.file_name = (char *)path;
 	game->map.file_len = count_lines(game->map.file_name);
 	if (game->map.file_len == 0)
 		return (0);
-	game->map.file_content = malloc((game->map.file_len + 1) * sizeof(char *));
+	game->map.file_content = calloc(game->map.file_len + 1, sizeof(char *));
 	if (!game->map.file_content)
 		return (0);
 	if (!fill_content(game->map.file_content, (char *)path))
 	{
-		cleanup(game);
+		close_game(game);
 		return (0);
 	}
 	game->map.av = (char *)path;
@@ -101,7 +77,7 @@ int	parse_map_file(t_game *game, const char *path)
 	game->map.fullmap = game->map.file_content;
 	if (!check_map(game))
 	{
-		cleanup(game);
+		close_game(game);
 		return (0);
 	}
 	return (1);

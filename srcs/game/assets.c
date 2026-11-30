@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/cub3D.h"
+#include "../../includes/arpeggi.h"
 
 static void	free_string_array(char **array) 
 {
@@ -61,6 +61,8 @@ void	close_game(t_game *game)
 {
 	if (!game)
 		return ;
+	arpeggi_destroy(game->arpeggi);
+	game->arpeggi = NULL;
 	destroy_texture(game, &game->map.north_image);
 	destroy_texture(game, &game->map.south_image);
 	destroy_texture(game, &game->map.west_image);

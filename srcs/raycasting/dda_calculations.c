@@ -37,27 +37,32 @@ void	calculate_distance(t_player *p, t_ray *ray)
 	ray->hit = 0;
 }
 
-void	dda_algorithm(t_ray *ray, t_map *map)
+/* Advance to the next grid boundary and return its perpendicular distance. */
+double  dda_step(t_ray *ray)
 {
-	while (!ray->hit)
-	{
-		if (ray->side_dist_x < ray->side_dist_y)
-		{
-			ray->side_dist_x += ray->delta_dist_x;
-			ray->side = 0;
-			ray->map_x += ray->step_x;
-		}
-		else
-		{
-			ray->side_dist_y += ray->delta_dist_y;
-			ray->map_y += ray->step_y;
-			ray->side = 1;
-		}
-		if (is_wall(map, ray->map_x, ray->map_y))
-			ray->hit = 1;
-	}
-	if (ray->side == 0)
-		ray->perp_wall_dist = ray->side_dist_x - ray->delta_dist_x;
-	else
-		ray->perp_wall_dist = ray->side_dist_y - ray->delta_dist_y;
+    double distance;
+
+    if (ray->side_dist_x < ray->side_dist_y)
+    {
+        distance = ray->side_dist_x;
+        ray->side_dist_x += ray->delta_dist_x;
+        ray->side = 0;
+        ray->map_x += ray->step_x;
+    }
+    else
+    {
+        distance = ray->side_dist_y;
+        ray->side_dist_y += ray->delta_dist_y;
+        ray->side = 1;
+        ray->map_y += ray->step_y;
+    }
+    return distance;
+}
+
+void    dda_algorithm(t_ray *ray, t_map *map)
+{
+    do
+        ray->perp_wall_dist = dda_step(ray);
+    while (!is_wall(map, ray->map_x, ray->map_y));
+    ray->hit = 1;
 }

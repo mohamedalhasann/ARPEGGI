@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/cub3D.h"
+#include "../../includes/arpeggi.h"
 
 int	is_empty(char *str)
 {
@@ -62,6 +62,11 @@ void	get_map(t_game *game)
 	i = 0;
 	while (game->map.file_content[i])
 	{
+		if (!ft_strncmp(game->map.file_content[i], "AR", 3))
+		{
+			arpeggi_load_map(game, game->map.file_content + i + 1);
+			return ;
+		}
 		j = 0;
 		while (game->map.file_content[i][j] == ' ')
 			j++;

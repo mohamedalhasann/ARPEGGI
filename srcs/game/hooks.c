@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/cub3D.h"
+#include "../../includes/arpeggi.h"
 
 static int	row_len(const char *row)
 {
@@ -33,7 +33,7 @@ int	is_wall(t_map *map, int x, int y)
 	return (0);
 }
 
-static void	rotate_player(t_player *p, double angle) // ??
+void	rotate_player(t_player *p, double angle)
 {
 	double	old_dir_x;
 	double	old_dir_y;
@@ -50,21 +50,30 @@ static void	rotate_player(t_player *p, double angle) // ??
 	p->plane_y = old_plane_x * sin(angle) + old_plane_y * cos(angle);
 }
 
-static void	move_player(t_game *game, double dx, double dy)
+void	move_player(t_game *game, double dx, double dy)
 {
 	t_player	*player;
 
 	player = &game->player;
-	if (!is_wall(&game->map, (int)(player->pos_x + dx), (int)player->pos_y))
+	if (game->arpeggi ? arpeggi_can_move(game, player->pos_x + dx, player->pos_y)
+		: !is_wall(&game->map, (int)(player->pos_x + dx), (int)player->pos_y))
 		player->pos_x += dx;
-	if (!is_wall(&game->map, (int)player->pos_x, (int)(player->pos_y + dy)))
+	if (game->arpeggi ? arpeggi_can_move(game, player->pos_x, player->pos_y + dy)
+		: !is_wall(&game->map, (int)player->pos_x, (int)(player->pos_y + dy)))
 		player->pos_y += dy;
+}
+
+bool sprint_held(mlx_t *mlx)
+{
+	return (mlx_is_key_down(mlx, MLX_KEY_LEFT_SHIFT)
+		|| mlx_is_key_down(mlx, MLX_KEY_RIGHT_SHIFT));
 }
 
 void	hooks_handler(void *param)
 {
 	t_game		*game;
 	t_player	*p;
+	double		speed;
 
 	game = (t_game *)param;
 	p = &game->player;
@@ -73,14 +82,17 @@ void	hooks_handler(void *param)
 		mlx_close_window(game->mlx);
 		return ;
 	}
+	speed = p->move_speed;
+	if (sprint_held(game->mlx))
+		speed *= SPRINT_MULTIPLIER;
 	if (mlx_is_key_down(game->mlx, MLX_KEY_W))
-		move_player(game, p->dir_x * p->move_speed, p->dir_y * p->move_speed);
+		move_player(game, p->dir_x * speed, p->dir_y * speed);
 	if (mlx_is_key_down(game->mlx, MLX_KEY_S))
-		move_player(game, -p->dir_x * p->move_speed, -p->dir_y * p->move_speed);
+		move_player(game, -p->dir_x * speed, -p->dir_y * speed);
 	if (mlx_is_key_down(game->mlx, MLX_KEY_A))
-		move_player(game, -p->dir_y * p->move_speed, p->dir_x * p->move_speed);
+		move_player(game, -p->dir_y * speed, p->dir_x * speed);
 	if (mlx_is_key_down(game->mlx, MLX_KEY_D))
-		move_player(game, p->dir_y * p->move_speed, -p->dir_x * p->move_speed);
+		move_player(game, p->dir_y * speed, -p->dir_x * speed);
 	if (mlx_is_key_down(game->mlx, MLX_KEY_LEFT))
 		rotate_player(p, p->rot_speed);
 	if (mlx_is_key_down(game->mlx, MLX_KEY_RIGHT))

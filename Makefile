@@ -50,14 +50,23 @@ MLX_FLAGS	= -L$(MLX_BUILD) -lmlx42 -lglfw -ldl -lGL -pthread -lm
 LIBFT_FLAGS	= -L$(LIBFT_DIR) -lft
 CFLAGS		+= -I$(GNL_DIR)/srcs
 
+ARPEGGI_SRC = $(wildcard $(SRC_DIR)/game/arpeggi_*.c) \
+              $(SRC_DIR)/raycasting/arpeggi_render.c \
+              $(SRC_DIR)/parsing/arpeggi_map.c
+ARPEGGI_OBJ = $(patsubst $(SRC_DIR)/%.c,$(OBJ_DIR)/%.o,$(ARPEGGI_SRC))
+
 all: $(NAME)
+
+$(OBJ) $(ARPEGGI_OBJ): includes/cub3D.h includes/arpeggi.h
+$(ARPEGGI_OBJ): CFLAGS += -O2
+$(OBJ_DIR)/game/arpeggi_ui.o: assets/fonts/glyphs.h
 
 $(MLX_LIB):
 	@cmake -S $(MLX_DIR) -B $(MLX_BUILD) -DGLFW_FETCH=OFF
 	@cmake --build $(MLX_BUILD) --parallel
 
 $(LIBFT_LIB):
-	@make -C $(LIBFT_DIR) --silent
+	+@$(MAKE) -C $(LIBFT_DIR) --silent
 
 $(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
 	@mkdir -p $(dir $@)
@@ -70,20 +79,21 @@ $(OBJ_DIR)/gnl/%.o: $(GNL_DIR)/srcs/%.c | $(OBJ_DIR)
 $(OBJ_DIR):
 	@mkdir -p $(OBJ_DIR)
 
-$(NAME): $(OBJ) $(GNL_OBJ) $(MLX_LIB) $(LIBFT_LIB)
-	$(CC) $(CFLAGS) $(OBJ) $(GNL_OBJ) $(MLX_FLAGS) $(LIBFT_FLAGS) -o $(NAME)
+$(NAME): $(OBJ) $(ARPEGGI_OBJ) $(GNL_OBJ) $(MLX_LIB) $(LIBFT_LIB)
+	$(CC) $(CFLAGS) $(LDFLAGS) $(OBJ) $(ARPEGGI_OBJ) $(GNL_OBJ) $(MLX_FLAGS) $(LIBFT_FLAGS) -o $(NAME)
 
 clean:
 	@rm -rf $(OBJ_DIR)
-	@make -C $(LIBFT_DIR) clean --silent
+	+@$(MAKE) -C $(LIBFT_DIR) clean --silent
 	@echo "object files cleaned"
 
 fclean: clean
 	@rm -f $(NAME)
-	@make -C $(LIBFT_DIR) fclean --silent
+	+@$(MAKE) -C $(LIBFT_DIR) fclean --silent
 	@echo "full cleanup completed"
 
-re: fclean all
+re: fclean
+	+@$(MAKE) all
 
 .PHONY: all clean fclean re
 

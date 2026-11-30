@@ -16,7 +16,7 @@ int	txtr_paths(t_game *game, int i, char **file_content)
 {
 	while (file_content[i])
 	{
-		if (is_map_line(file_content[i]))
+		if (is_map_line(file_content[i]) || !ft_strncmp(file_content[i], "AR", 3))
 			break ;
 		if (is_blank_line(file_content[i]))
 		{

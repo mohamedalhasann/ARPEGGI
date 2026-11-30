@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/cub3D.h"
+#include "../../includes/arpeggi.h"
 
 void	my_mlx_pixel_put(mlx_image_t *img, int x, int y, unsigned int color)
 {
@@ -53,6 +53,11 @@ void	render_game(void *param)
 	t_game	*game;
 
 	game = (t_game *)param;
+	if (game->arpeggi)
+	{
+		arpeggi_tick(game->arpeggi);
+		return ;
+	}
 	hooks_handler(game);
 	draw_floor_ceiling(game);
 	shoot_rays(game);

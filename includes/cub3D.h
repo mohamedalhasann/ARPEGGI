@@ -24,6 +24,7 @@
 
 # define SCREEN_WIDTH 1024
 # define SCREEN_HEIGHT 768
+# define SPRINT_MULTIPLIER 1.65
 
 typedef struct s_color
 {
@@ -129,17 +130,23 @@ typedef struct s_map
 	t_img		south_image;
 }				t_map;
 
+typedef struct s_arpeggi t_arpeggi;
+
 typedef struct s_game
 {
 	mlx_t		*mlx;
 	mlx_image_t	*frame;
 	t_map		map;
 	t_player	player;
+	t_arpeggi	*arpeggi;
 }				t_game;
 
 void			init_mlx(t_game *game);
 void			close_game(t_game *game);
-void			hooks_handler(void *param);
+void            hooks_handler(void *param);
+bool            sprint_held(mlx_t *mlx);
+void            rotate_player(t_player *player, double angle);
+void            move_player(t_game *game, double dx, double dy);
 void			print_error_message(t_game *game, char *message);
 void			load_game_textures(t_game *game);
 void			my_mlx_pixel_put(mlx_image_t *img, int x, int y,
@@ -147,8 +154,9 @@ void			my_mlx_pixel_put(mlx_image_t *img, int x, int y,
 void			draw_floor_ceiling(t_game *game);
 void			render_game(void *param);
 int				is_wall(t_map *map, int x, int y);
-void			init_ray_direction(t_player *player, t_ray *ray, int x);
+void			init_ray_direction(t_player *player, t_ray *ray, int x, int width);
 void			calculate_distance(t_player *p, t_ray *ray);
+double			dda_step(t_ray *ray);
 void			dda_algorithm(t_ray *ray, t_map *map);
 unsigned int	get_texture_color(t_img *texture, int x, int y);
 void			get_wall_texture(t_game *game, t_ray *ray, t_img **texture);

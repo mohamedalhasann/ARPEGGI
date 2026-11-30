@@ -101,7 +101,8 @@ int	read_map_colors(t_game *game, int i)
 {
 	while (game->map.file_content[i])
 	{
-		if (is_map_line(game->map.file_content[i]))
+		if (is_map_line(game->map.file_content[i])
+			|| !ft_strncmp(game->map.file_content[i], "AR", 3))
 			break ;
 		if (is_blank_line(game->map.file_content[i]))
 		{
