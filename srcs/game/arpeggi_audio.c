@@ -153,8 +153,10 @@ static bool link_sdl(Audio *a)
 static void load_music(Audio *a, const char *path, uint16_t format)
 {
     FILE *file = fopen(path, "rb");
-    if (!file)
+    if (!file) {
+        perror(path);
         return;
+    }
     bool fits = fseek(file, 0, SEEK_END) == 0 && ftell(file) <= 128L*1024*1024;
     fclose(file);
     if (!fits) {

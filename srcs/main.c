@@ -120,10 +120,27 @@ static bool snapshot(t_arpeggi *g, const Options *o)
     return write_frame(g, o->frame);
 }
 
+static const char *local_music(const char *requested)
+{
+    static const char *const candidates[] = {
+        "assets/audio/music.wav",
+        DEFAULT_MUSIC,
+        "assets/audio/Radiohead_-_Weird_Fishes_-_by_Tobias_Stretch.wav"
+    };
+
+    if (requested)
+        return requested;
+    for (size_t i = 0; i < sizeof(candidates)/sizeof(candidates[0]); ++i)
+        if (access(candidates[i], R_OK) == 0)
+            return candidates[i];
+    fprintf(stderr, "No local soundtrack found. Put a WAV at assets/audio/music.wav or use --music PATH.\n");
+    return NULL;
+}
+
 int main(int argc, char **argv)
 {
     t_game game = {0};
-    Options o = {.map = "maps/arpeggi.cub", .music = DEFAULT_MUSIC, .width = 384, .height = 216};
+    Options o = {.map = "maps/arpeggi.cub", .width = 384, .height = 216};
     if (!options(&o, argc, argv)) {
         fprintf(stderr, "Usage: %s [map.cub] [--music WAV] [--resolution WIDTHxHEIGHT]"
             " [--frame PPM [--view X Y DEGREES] [--pitch DEGREES] [--title]]\n", argv[0]);
@@ -143,8 +160,10 @@ int main(int argc, char **argv)
         return ok ? 0 : 1;
     }
     init_mlx(&game);
-    if (game.arpeggi)
-        arpeggi_attach(game.arpeggi, o.music);
+    if (game.arpeggi) {
+        const char *music = game.arpeggi->world.music_cue == MUSIC_NONE ? NULL : local_music(o.music);
+        arpeggi_attach(game.arpeggi, music);
+    }
     if (!mlx_loop_hook(game.mlx, render_game, &game))
         print_error_message(&game, "Error installing game loop");
     mlx_loop(game.mlx);
