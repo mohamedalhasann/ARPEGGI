@@ -10,6 +10,12 @@ On Debian or Ubuntu, install the build tools and graphics development packages o
 sudo apt install build-essential cmake libgl-dev libglx-dev libglfw3-dev
 ```
 
+On Fedora, install the equivalent packages.
+
+```sh
+sudo dnf install gcc make cmake libglvnd-devel glfw-devel
+```
+
 Build and launch from the repository root in a graphical desktop session.
 
 ```sh
@@ -17,7 +23,7 @@ make
 ./cub3D
 ```
 
-MLX42 is included. If GLFW 3.3 development files are unavailable, CMake downloads and builds a pinned GLFW release. This path needs internet access on the first build and the X11 development packages (`sudo apt install xorg-dev` on Debian or Ubuntu). A system GLFW installation works offline. Install the SDL2 runtime if you want sound.
+MLX42 is included. If GLFW 3.3 development files are unavailable, CMake downloads and builds a pinned GLFW release. This path needs internet access on the first build and the X11 development packages. On Debian or Ubuntu, install `xorg-dev`. On Fedora, install `libXcursor-devel libXi-devel libXinerama-devel libXrandr-devel`. A system GLFW installation works offline. Install the SDL2 runtime if you want sound.
 
 - **WASD** moves. Hold **Shift** to sprint. **Mouse** or the **arrow keys** look around, including up and down.
 - **E** interacts with doors and the sunken instrument.

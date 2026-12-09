@@ -11,9 +11,10 @@ if(NOT TARGET glfw)
         if(NOT (X11_FOUND AND X11_Xrandr_INCLUDE_PATH AND X11_Xinerama_INCLUDE_PATH
             AND X11_Xcursor_INCLUDE_PATH AND X11_Xi_INCLUDE_PATH))
             message(FATAL_ERROR
-                "GLFW 3.3 development files were not found. Install libglfw3-dev "
-                "on Debian/Ubuntu, or install xorg-dev to build GLFW from source. "
-                "See README.md for setup.")
+                "GLFW development files and the X11 headers for building GLFW are missing.\n"
+                "  Fedora: sudo dnf install glfw-devel\n"
+                "  Debian/Ubuntu: sudo apt install libglfw3-dev\n"
+                "See README.md for source-build prerequisites.")
         endif()
     endif()
     include(FetchContent)
