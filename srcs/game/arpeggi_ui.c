@@ -92,8 +92,8 @@ static void guide_greeting(t_arpeggi *g)
     if (!g->guide_visible || g->clock >= GUIDE_GREETING_SECONDS + 2.5)
         return;
     const char *message = g->clock < GUIDE_GREETING_SECONDS
-        ? "WELCOME TO THE DEEP" : "FOLLOW ME";
-    int width = (int)strlen(message)*6 + 27;
+        ? "WELCOME DIVER" : "FOLLOW ME";
+    int width = (int)strlen(message)*6 + 17;
     const t_player *player = &g->base->player;
     Point next = g->world.path[g->waypoint < g->world.n_path
         ? g->waypoint : g->world.n_path-1];
@@ -110,12 +110,12 @@ static void guide_greeting(t_arpeggi *g)
         || g->depth[(int)sy*g->width+(int)sx] < depth-.02)
         return;
     int x = (int)clamp(sx-width*.5, 0, g->width-width);
-    int y = (int)sy-19;
-    box(g, x, y, width, 19, 0xff241a12);
-    box(g, x+1, y+18, width-2, 1, 0xff514033);
-    box(g, x+7, y+9, 7, 1, ember);
-    box(g, x+10, y+6, 1, 7, ember);
-    label(g, x+19, y+6, 1, message, cream);
+    int y = (int)sy-14;
+    box(g, x, y, width, 14, 0xff241a12);
+    box(g, x+1, y+13, width-2, 1, 0xff514033);
+    box(g, x+4, y+7, 5, 1, ember);
+    box(g, x+6, y+5, 1, 5, ember);
+    label(g, x+12, y+4, 1, message, cream);
 }
 
 void render_interface(t_arpeggi *g)

@@ -15,7 +15,7 @@
 #define MAX_CEILING_HEIGHT 8.0
 #define OPEN_WATER_HEIGHT 11.0
 #define LOOK_LIMIT .66
-#define GUIDE_GREETING_SECONDS 2.0
+#define GUIDE_GREETING_SECONDS 4.0
 #define DEFAULT_MUSIC "assets/audio/Radiohead_-_Weird_FishesArpeggi_(Instrumental_Original).wav"
 
 enum { NAVY, TURQUOISE, DAMAGED, CONCRETE, ROCK, MOSS, WEEDSTONE,
