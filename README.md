@@ -1,15 +1,23 @@
 # ARPEGGI
 
-A short first-person exploration game inspired by the atmosphere and progression of Radiohead’s *Weird Fishes/Arpeggi*. Follow the amber fish from a submerged observation gallery through the Depths and a chromatic reef. The full route takes about six minutes at walking speed, with side rooms to explore.
+A short first-person exploration game inspired by the atmosphere and progression of Radiohead’s *Weird Fishes/Arpeggi*. Follow the amber fish from a submerged observation gallery through the Depths and a chromatic reef. The full route takes about four minutes at walking speed, with side rooms to explore.
 
 ## Play
 
-Build from the repository root. The Linux build uses a C compiler, Make, CMake, GLFW and OpenGL development libraries. MLX42 is already included. Install the SDL2 runtime if you want sound.
+On Debian or Ubuntu, install the build tools and graphics development packages once.
+
+```sh
+sudo apt install build-essential cmake libgl-dev libglx-dev libglfw3-dev
+```
+
+Build and launch from the repository root in a graphical desktop session.
 
 ```sh
 make
 ./cub3D
 ```
+
+MLX42 is included. If GLFW 3.3 development files are unavailable, CMake downloads and builds a pinned GLFW release. This path needs internet access on the first build and the X11 development packages (`sudo apt install xorg-dev` on Debian or Ubuntu). A system GLFW installation works offline. Install the SDL2 runtime if you want sound.
 
 - **WASD** moves. Hold **Shift** to sprint. **Mouse** or the **arrow keys** look around, including up and down.
 - **E** interacts with doors and the sunken instrument.
@@ -66,11 +74,7 @@ from walking through walls
 
 ### Requirements
 
-- A C compiler such as `cc`
-- `make`
-- MLX42
-
-MLX42 is included in the repository
+See the [build and launch instructions above](#play).
 
 ### Compile
 
