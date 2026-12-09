@@ -94,8 +94,23 @@ static void guide_greeting(t_arpeggi *g)
     const char *message = g->clock < GUIDE_GREETING_SECONDS
         ? "WELCOME TO THE DEEP" : "FOLLOW ME";
     int width = (int)strlen(message)*6 + 27;
-    int x = (g->width-width)/2;
-    int y = g->height-45;
+    const t_player *player = &g->base->player;
+    Point next = g->world.path[g->waypoint < g->world.n_path
+        ? g->waypoint : g->world.n_path-1];
+    double heading = atan2(next.y-g->guide_y, next.x-g->guide_x);
+    double dx = g->guide_x + .28*cos(heading) - player->pos_x;
+    double dy = g->guide_y + .28*sin(heading) - player->pos_y;
+    double depth = dx*player->dir_x + dy*player->dir_y;
+    if (depth < .45)
+        return;
+    double focal = g->width/(2*hypot(player->plane_x, player->plane_y));
+    double sx = g->width*.5 + (-dx*player->dir_y + dy*player->dir_x)*focal/depth;
+    double sy = g->horizon + (g->eye-guide_height(g->clock)-.43)*focal/depth;
+    if (sx < 0 || sx >= g->width || sy < 0 || sy >= g->height
+        || g->depth[(int)sy*g->width+(int)sx] < depth-.02)
+        return;
+    int x = (int)clamp(sx-width*.5, 0, g->width-width);
+    int y = (int)sy-19;
     box(g, x, y, width, 19, 0xff241a12);
     box(g, x+1, y+18, width-2, 1, 0xff514033);
     box(g, x+7, y+9, 7, 1, ember);

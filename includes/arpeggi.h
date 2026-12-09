@@ -127,6 +127,11 @@ static inline uint32_t rgba(int r, int g, int b, int a)
     return (uint32_t)r | (uint32_t)g << 8 | (uint32_t)b << 16 | (uint32_t)a << 24;
 }
 
+static inline double guide_height(double time)
+{
+    return .57 + .09*sin(time*1.9);
+}
+
 bool load_art(Art *art);
 void free_art(Art *art);
 bool arpeggi_load_map(t_game *base, char **lines);

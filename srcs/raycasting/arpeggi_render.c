@@ -547,7 +547,7 @@ static void actors(t_arpeggi *g, double focal, double brightness)
     if (g->guide_visible) {
         Point to = g->world.path[g->waypoint < g->world.n_path ? g->waypoint : g->world.n_path-1];
         double heading = atan2(to.y-g->guide_y, to.x-g->guide_x);
-        double z = .57+.09*sin(g->clock*1.9);
+        double z = guide_height(g->clock);
         draw_sprite(g, (Sprite){g->guide_x,g->guide_y,z,.69,0,heading,GUIDE}, focal, 1.45);
         for (int i = 0; i < 2; ++i)
             draw_sprite(g, (Sprite){g->guide_x-.18*(i+1)*cos(heading),
