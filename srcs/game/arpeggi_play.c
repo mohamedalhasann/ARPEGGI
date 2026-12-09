@@ -24,7 +24,7 @@ void reset_play(t_arpeggi *g)
     g->music_cued = false;
     g->shoal_time = 0;
     g->waypoint = 1;
-    g->guide_wait = .7;
+    g->guide_wait = 0;
     g->guide_x = g->world.path[0].x;
     g->guide_y = g->world.path[0].y;
     g->guide_visible = g->world.n_path > 1;
@@ -37,6 +37,8 @@ void reset_play(t_arpeggi *g)
 
 static void update_guide(t_arpeggi *g, double dt)
 {
+    if (g->clock <= GUIDE_GREETING_SECONDS)
+        return;
     if (g->waypoint >= g->world.n_path) {
         if (g->guide_visible && (g->area == 3
                     || hypot(g->guide_x-g->base->player.pos_x, g->guide_y-g->base->player.pos_y) < 2.2))

@@ -87,9 +87,26 @@ static void settings_screen(t_arpeggi *g)
         menu_item(g, rows[i], menu_y(g)+16*i, i);
 }
 
+static void guide_greeting(t_arpeggi *g)
+{
+    if (!g->guide_visible || g->clock >= GUIDE_GREETING_SECONDS + 2.5)
+        return;
+    const char *message = g->clock < GUIDE_GREETING_SECONDS
+        ? "WELCOME TO THE DEEP" : "FOLLOW ME";
+    int width = (int)strlen(message)*6 + 27;
+    int x = (g->width-width)/2;
+    int y = g->height-45;
+    box(g, x, y, width, 19, 0xff241a12);
+    box(g, x+1, y+18, width-2, 1, 0xff514033);
+    box(g, x+7, y+9, 7, 1, ember);
+    box(g, x+10, y+6, 1, 7, ember);
+    label(g, x+19, y+6, 1, message, cream);
+}
+
 void render_interface(t_arpeggi *g)
 {
     if (g->mode == PLAY) {
+        guide_greeting(g);
         if (g->clock < 8.0)
             center(g, g->height-15, 1, "WASD / MOUSE / SHIFT RUN / E INTERACT", cream);
         else if (can_interact(g))
