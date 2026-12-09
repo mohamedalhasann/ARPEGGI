@@ -536,3 +536,26 @@ kelp 34.24 83.56 .66 1.30 0
 bubble 37.75 53.70 .39 .16 .22
 bubble 38.53 53.83 .52 .12 .18
 bubble 33.12 83.51 .44 .15 .23
+
+# Small schools and bottom dwellers on the route to the first door.
+school 12.62 12.17 .67 .72 .58
+school 13.63 12.52 .52 .67 .64
+school 14.58 11.70 .72 .72 .60
+golden_fish 17.80 14.62 .59 .79 .74
+nautilus 19.45 12.32 .81 .84 .60
+spider_crab 12.54 14.93 .28 .78 .28
+spider_crab 19.27 15.41 .24 .67 .33
+pale_jelly 24.66 16.80 1.32 1.04 .41
+parrotfish 23.28 18.84 .75 .84 .48
+red_crab 22.53 19.35 .24 .67 .21
+school 25.35 22.10 .61 .72 .57
+school 26.05 23.22 .74 .70 .56
+orange_roughy 24.01 23.90 .54 .77 .55
+spider_crab 28.71 27.35 .27 .76 .26
+sea_snail 26.52 29.47 .23 .68 .18
+deep 27.52 32.80 .72 .71 .20
+golden_fish 30.24 34.21 .65 .84 .37
+school 32.45 33.75 .61 .72 .50
+school 33.18 34.34 .73 .68 .44
+spider_crab 31.56 36.39 .26 .73 .26
+isopod 36.70 36.53 .24 .66 .24
