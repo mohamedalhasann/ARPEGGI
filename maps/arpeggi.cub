@@ -100,20 +100,8 @@ EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
 angle 0
 speed 1.45
 music shoal 40 35
-# High flooded halls frame the roofless basins.
-ceiling 1 1 89 88 4.0
-ceiling 6 10 27 20 5.0
-ceiling 8 4 28 8 5.8
-ceiling 13 21 34 28 6.2
-ceiling 45 33 51 38 0
-ceiling 52 26 68 43 0
-ceiling 46 39 48 40 5.4
-ceiling 58 10 77 18 7.6
-ceiling 67 11 76 17 0
-ceiling 77 30 85 38 5.6
-ceiling 65 50 86 62 0
-ceiling 20 49 39 62 6.4
-ceiling 18 73 49 84 7.2
+# The rippling blue water surface spans the entire route.
+ceiling 1 1 89 88 0
 shaft 47.52 35.70 1.23 .32
 shaft 52.50 36.55 2.05 .29
 shaft 55.30 32.40 2.05 .38
